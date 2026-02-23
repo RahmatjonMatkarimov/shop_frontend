@@ -2,6 +2,7 @@
   <component :is="layout">
     <router-view />
   </component>
+  <ToastNotification />
 </template>
 
 <script setup lang="ts">
@@ -11,6 +12,7 @@ import { useRoute } from 'vue-router'
 import AuthLayout from './layouts/AuthLayout.vue'
 import MainLayout from './layouts/MainLayout.vue'
 import AdminLayout from './layouts/AdminLayout.vue'
+import ToastNotification from './components/ToastNotification.vue'
 
 const route = useRoute()
 

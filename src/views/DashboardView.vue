@@ -197,7 +197,10 @@ import { statisticsService } from '../services/statistics.service'
 import { categoryService } from '../services/category.service'
 import { productService } from '../services/product.service'
 import { formatCurrency } from '../utils/format'
+import { useToast } from '../composables/useToast'
 import SalesChart from '../components/SalesChart.vue'
+
+const toast = useToast()
 
 const period = ref('month')
 const periods = [
@@ -269,9 +272,10 @@ const handleExport = async () => {
     link.click()
     document.body.removeChild(link)
     window.URL.revokeObjectURL(url)
+    toast.show('Hisobot yuklab olindi', 'success')
   } catch (error) {
     console.error('Error exporting data:', error)
-    alert('Eksport qilishda xatolik yuz berdi')
+    toast.show('Eksport qilishda xatolik yuz berdi', 'error')
   }
 }
 

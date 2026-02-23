@@ -196,7 +196,7 @@
                         <div class="space-y-3">
                             <h3 class="text-xl font-bold text-(--text-main)">Zaxira Nazorati</h3>
                             <p class="text-(--text-muted) leading-relaxed">
-                                Tizim mahsulotlaringiz sonini kuzatib boradi va zaxiralar kamayганда sizni darhol
+                                Tizim mahsulotlaringiz sonini kuzatib boradi va zaxiralar kamayganda sizni darhol
                                 ogohlantiradi.
                                 Sklad boshqaruvi endi to'liq nazorat ostida.
                             </p>
@@ -282,7 +282,7 @@
                             Biznesingizni yangi bosqichga <br class="hidden md:block" /> olib chiqishga tayyormisiz?
                         </h2>
                         <p class="text-lg text-(--accent-contrast)/80 max-w-xl mx-auto">
-                            Hozirroq ro'yxatdan o'ting va tizimning barcha imkoniyatlaridan 100% foydalanishni boshlang.
+                            Hoziroq ro'yxatdan o'ting va tizimning barcha imkoniyatlaridan 100% foydalanishni boshlang.
                         </p>
                         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                             <router-link to="/register"

@@ -92,7 +92,7 @@
           <div class="px-8 py-6 border-b border-(--border-main) flex justify-between items-center bg-(--bg-main)/30">
             <div>
               <h3 class="text-lg font-bold tracking-tight text-(--text-main)">{{ editId ? "Tahrirlash" : "Yangi do'kon"
-              }}
+                }}
               </h3>
               <p class="text-[10px] font-bold text-(--text-muted) uppercase tracking-widest mt-0.5">Ma'lumotlarni
                 kiriting
@@ -164,6 +164,9 @@
 import { ref, onMounted } from 'vue'
 import { PlusIcon, XMarkIcon, PencilIcon, TrashIcon, ArchiveBoxIcon, ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import { adminService } from '../services/admin.service'
+import { useToast } from '../composables/useToast'
+
+const toast = useToast()
 
 const shops = ref<any[]>([])
 const loading = ref(true)
@@ -218,13 +221,15 @@ const handleSave = async () => {
     if (editId.value) {
       const { password, ...updateData } = form.value
       await adminService.updateShop(editId.value, updateData)
+      toast.show('Do\'kon yangilandi', 'success')
     } else {
       await adminService.createShop(form.value)
+      toast.show('Do\'kon qo\'shildi', 'success')
     }
     modalVisible.value = false
     fetchShops()
   } catch (error) {
-    alert('Saqlashda xatolik yuz berdi')
+    toast.show('Saqlashda xatolik yuz berdi', 'error')
   }
 }
 
@@ -232,9 +237,10 @@ const handleDelete = async (id: number) => {
   if (confirm('Rostdan ham bu do\'konni o\'chirmoqchimisiz?')) {
     try {
       await adminService.deleteShop(id)
+      toast.show('Do\'kon o\'chirildi', 'info')
       fetchShops()
     } catch (error) {
-      alert('O\'chirishda xatolik yuz berdi')
+      toast.show('O\'chirishda xatolik yuz berdi', 'error')
     }
   }
 }

@@ -178,8 +178,7 @@
                 <label
                   class="block text-[10px] font-bold text-(--text-muted) mb-2.5 uppercase tracking-widest ml-1">Mahsulot
                   nomi</label>
-                <input v-model="form.name" type="text"
-                  class="minimal-input w-full font-semibold px-5 py-3.5" />
+                <input v-model="form.name" type="text" class="minimal-input w-full font-semibold px-5 py-3.5" />
               </div>
 
               <div class="grid grid-cols-2 gap-5">
@@ -285,7 +284,10 @@ import {
 import { productService } from '../services/product.service'
 import { categoryService } from '../services/category.service'
 import { formatCurrency } from '../utils/format'
+import { useToast } from '../composables/useToast'
 import BarcodeScanner from '../components/BarcodeScanner.vue'
+
+const toast = useToast()
 
 const route = useRoute()
 const router = useRouter()
@@ -425,7 +427,7 @@ const openEdit = (p: any) => {
 
 const handleSave = async () => {
   if (!form.value.name || !form.value.price) {
-    alert("Nomi va Narxi majburiy")
+    toast.show("Nomi va Narxi majburiy", 'warning')
     return
   }
 
@@ -442,13 +444,15 @@ const handleSave = async () => {
   try {
     if (editId.value) {
       await productService.updateProduct(editId.value, payload)
+      toast.show("Mahsulot yangilandi", 'success')
     } else {
       await productService.createProduct(payload)
+      toast.show("Mahsulot qo'shildi", 'success')
     }
     modalVisible.value = false
     fetchData()
   } catch (error) {
-    alert("Xatolik yuz berdi")
+    toast.show("Xatolik yuz berdi", 'error')
   }
 }
 
@@ -456,9 +460,10 @@ const handleDelete = async (id: number) => {
   if (confirm("Ishonchingiz komilmi?")) {
     try {
       await productService.deleteProduct(id)
+      toast.show("Mahsulot o'chirildi", 'info')
       fetchData()
     } catch (error) {
-      alert("O'chirishda xatolik yuz berdi")
+      toast.show("O'chirishda xatolik yuz berdi", 'error')
     }
   }
 }

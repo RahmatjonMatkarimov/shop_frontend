@@ -162,7 +162,11 @@ import {
 import { productService } from '../services/product.service'
 import { saleService } from '../services/sale.service'
 import { formatCurrency } from '../utils/format'
+import { playScanSound } from '../utils/sound'
+import { useToast } from '../composables/useToast'
 import BarcodeScanner from '../components/BarcodeScanner.vue'
+
+const toast = useToast()
 
 const products = ref<any[]>([])
 const filteredProducts = ref<any[]>([])
@@ -222,11 +226,10 @@ const processBarcodeScanned = (barcode: string) => {
   const match = products.value.find(p => p.barcode === barcode || p.boxBarcode === barcode)
   if (match) {
     addItemToCart(match)
-    // Optional: Add a small toast or sound feedback here if needed
+    toast.show(`Mahsulot qo'shildi: ${match.name}`, 'success')
   } else {
-    // For continuous scanning, maybe alerts are too disruptive? 
-    // But for now, keeping it to notify the user if a scan was unrecognized.
-    alert(`Topilmadi: ${barcode}`)
+    playScanSound('error')
+    toast.show(`Mahsulot topilmadi`, 'error')
   }
 }
 
@@ -258,6 +261,7 @@ const addItemToCart = (product: any) => {
   } else {
     cart.value.unshift({ ...product, quantity: 1 })
   }
+  playScanSound('scan')
   clearSearch()
 }
 
@@ -299,11 +303,12 @@ const handleCheckout = async () => {
       })),
       totalAmount: totalAmount.value
     })
-    alert('Sotildi 🎉')
+    toast.show('Sotuv muvaffaqiyatli yakunlandi! 🎉', 'success',)
+    playScanSound('pay')
     cart.value = []
     loadProducts()
   } catch (error: any) {
-    alert(error.message || 'Xatolik')
+    toast.show(error.message || 'Xatolik yuz berdi', 'error')
   } finally {
     loading.value = false
   }

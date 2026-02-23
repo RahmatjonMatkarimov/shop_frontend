@@ -95,6 +95,9 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { XCircleIcon, ArrowRightIcon } from '@heroicons/vue/24/outline'
+import { useToast } from '../composables/useToast'
+
+const toast = useToast()
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -109,9 +112,11 @@ const onSubmit = async () => {
   loading.value = true
   try {
     await authStore.login({ username: username.value, password: password.value })
+    toast.show('Xush kelibsiz! 👋', 'success')
     router.push('/')
   } catch (e: any) {
     error.value = e.response?.data?.message || 'Login failed. Please check credentials.'
+    toast.show(error.value || 'Login failed. Please check credentials.', 'error')
   } finally {
     loading.value = false
   }

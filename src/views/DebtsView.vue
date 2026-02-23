@@ -69,7 +69,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-3">
                 <h3 class="text-lg font-bold text-(--text-main) tracking-tight uppercase truncate">{{ item.customerName
-                }}</h3>
+                  }}</h3>
                 <span class="text-[9px] font-bold px-2 py-0.5 rounded-lg border uppercase tracking-wider"
                   :class="item.isPaid ? 'border-emerald-500/20 text-emerald-500 bg-emerald-500/5' : 'border-(--danger)/20 text-(--danger) bg-(--danger)/5'">
                   {{ item.isPaid ? "To'langan" : "To'lanmagan" }}
@@ -192,7 +192,7 @@
             <div class="bg-(--bg-main)/30 p-5 rounded-2xl border border-(--border-main) text-center">
               <p class="text-[10px] font-bold text-(--text-muted) uppercase tracking-widest mb-2">Mijoz</p>
               <p class="text-base font-bold text-(--text-main) uppercase tracking-tight">{{ selectedDebt?.customerName
-              }}
+                }}
               </p>
             </div>
 
@@ -233,6 +233,9 @@ import {
 
 import { debtService } from '../services/debt.service'
 import { formatCurrency } from '../utils/format'
+import { useToast } from '../composables/useToast'
+
+const toast = useToast()
 
 const debts = ref<any[]>([])
 const loading = ref(true)
@@ -301,7 +304,7 @@ const openEdit = (debt: any) => {
 
 const handleSave = async () => {
   if (!form.value.customerName || !form.value.amount) {
-    alert("Iltimos, barcha maydonlarni to'ldiring")
+    toast.show("Iltimos, barcha maydonlarni to'ldiring", 'warning')
     return
   }
 
@@ -314,13 +317,15 @@ const handleSave = async () => {
 
     if (editingDebt.value) {
       await debtService.updateDebt(editingDebt.value.id, payload)
+      toast.show('Qarz yangilandi', 'success')
     } else {
       await debtService.createDebt(payload)
+      toast.show('Qarz qo\'shildi', 'success')
     }
     modalVisible.value = false
     fetchData()
   } catch (error) {
-    alert("Amaliyotda xatolik yuz berdi")
+    toast.show('Amaliyotda xatolik yuz berdi', 'error')
   }
 }
 
@@ -328,9 +333,10 @@ const handleDelete = async (id: number) => {
   if (confirm("Haqiqatan ham bu qarzni o'chirmoqchimisiz?")) {
     try {
       await debtService.deleteDebt(id)
+      toast.show("Qarz o'chirildi", 'info')
       fetchData()
     } catch (error) {
-      alert("O'chirishda xatolik yuz berdi")
+      toast.show("O'chirishda xatolik yuz berdi", 'error')
     }
   }
 }
@@ -347,10 +353,10 @@ const handlePay = async () => {
   try {
     await debtService.markAsPaid(selectedDebt.value.id, parseFloat(payAmount.value))
     payModalVisible.value = false
-    alert("To'lov amalga oshirildi")
+    toast.show("To'lov muvaffaqiyatli amalga oshirildi", 'success')
     fetchData()
   } catch (error) {
-    alert("To'lovda xatolik yuz berdi")
+    toast.show("To'lovda xatolik yuz berdi", 'error')
   }
 }
 </script>

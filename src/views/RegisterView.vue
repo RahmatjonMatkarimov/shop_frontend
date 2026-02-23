@@ -110,6 +110,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { XCircleIcon, UserPlusIcon } from '@heroicons/vue/24/outline'
+import { useToast } from '../composables/useToast'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -120,6 +121,7 @@ const email = ref('')
 const password = ref('')
 const error = ref('')
 const loading = ref(false)
+const toast = useToast()
 
 const onSubmit = async () => {
   error.value = ''
@@ -134,6 +136,7 @@ const onSubmit = async () => {
     router.push('/login')
   } catch (e: any) {
     error.value = e.response?.data?.message || 'Registration failed. Please try again.'
+    toast.show(error.value, 'error')
   } finally {
     loading.value = false
   }

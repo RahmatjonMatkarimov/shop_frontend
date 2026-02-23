@@ -129,6 +129,9 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { useToast } from '../composables/useToast'
+
+const toast = useToast()
 import {
   HomeIcon,
   TagIcon,
@@ -203,6 +206,7 @@ const userName = computed(() => {
 
 const handleLogout = () => {
   authStore.logout()
+  toast.show('Tizimdan muvaffaqiyatli chiqdingiz', 'info')
   router.push('/login')
 }
 </script>

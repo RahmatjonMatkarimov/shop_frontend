@@ -119,7 +119,9 @@ import {
 } from '@heroicons/vue/24/outline'
 
 import { categoryService } from '../services/category.service'
+import { useToast } from '../composables/useToast'
 
+const toast = useToast()
 const router = useRouter()
 const categories = ref<any[]>([])
 const loading = ref(true)
@@ -167,13 +169,15 @@ const handleSave = async () => {
   try {
     if (editId.value) {
       await categoryService.updateCategory(editId.value, { name: form.value.name })
+      toast.show('Kategoriya yangilandi', 'success')
     } else {
       await categoryService.createCategory({ name: form.value.name })
+      toast.show('Kategoriya qo\'shildi', 'success')
     }
     modalVisible.value = false
     fetchData()
   } catch (error) {
-    alert("Xatolik yuz berdi")
+    toast.show('Xatolik yuz berdi', 'error')
   }
 }
 
@@ -181,9 +185,10 @@ const handleDelete = async (id: number) => {
   if (confirm("Ishonchingiz komilmi?")) {
     try {
       await categoryService.deleteCategory(id)
+      toast.show("Kategoriya o'chirildi", 'info')
       fetchData()
     } catch (error) {
-      alert("O'chirishda xatolik yuz berdi")
+      toast.show("O'chirishda xatolik yuz berdi", 'error')
     }
   }
 }
