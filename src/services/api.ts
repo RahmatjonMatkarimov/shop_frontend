@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// const API_URL = 'https://api.rahmatjonmatkarimov.uz';
-const API_URL = 'http://localhost:3000';
+const API_URL = 'https://apishop.rahmatjonmatkarimov.uz';
+// const API_URL = 'http://localhost:3000';
 
 const api = axios.create({
     baseURL: API_URL,
