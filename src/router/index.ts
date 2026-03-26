@@ -106,4 +106,25 @@ router.beforeEach((to, _from) => {
     return true;
 });
 
+// Dynamic title management
+const baseTitle = 'SavdoPro';
+const titles: Record<string, string> = {
+    Landing: 'Eng Mukammal Savdo va Sklad Tizimi',
+    Login: 'Tizimga Kirish',
+    Register: 'Ro\'yxatdan O\'tish',
+    Dashboard: 'Asosiy Panel',
+    Products: 'Mahsulotlar Boshqaruvi',
+    Categories: 'Kategoriyalar',
+    Sales: 'Savdo Tarixi',
+    Debts: 'Qarzlar Nazorati',
+    LowStock: 'Kam Qolgan Mahsulotlar',
+    TopSelling: 'Ko\'p Sotilgan Mahsulotlar',
+    AdminShops: 'Do\'konlar Nazorati (Admin)'
+};
+
+router.afterEach((to) => {
+    const pageTitle = titles[to.name as string] || (to.name as string);
+    document.title = `${baseTitle} - ${pageTitle}`;
+});
+
 export default router;

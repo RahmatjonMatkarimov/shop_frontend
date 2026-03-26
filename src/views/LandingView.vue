@@ -269,6 +269,28 @@
             </div>
         </section>
 
+        <!-- FAQ Section -->
+        <section id="faq" class="py-32 relative">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-(--text-main) tracking-tight mb-4">Tez-tez so'raladigan savollar</h2>
+                    <p class="text-(--text-muted) text-lg">Savdolaringizni boshqarish bo'yicha eng muhim savollarga javoblar.</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div v-for="(faq, i) in [
+                        { q: 'SavdoPro nima?', a: 'SavdoPro — do\'kon va do\'konlar tarmoqlarini boshqarish uchun eng zamonaviy va mukammal onlayn savdo tizimidir. U orqali siz savdolarni, sklad qoldig\'ini, moliyani va qarzdorliklarni bitta joyda boshqarasiz.' },
+                        { q: 'Tizimni bepul ishlatib ko\'rsa bo\'ladimi?', a: 'Ha, tizimda ro\'yxatdan o\'tib, uning barcha imkoniyatlaridan bepul foydalanib ko\'rishingiz va o\'zingizga mos ekanligiga ishonch hosil qilishingiz mumkin.' },
+                        { q: 'Sklad nazorati bormi?', a: 'Albatta, tizim mahsulotlaringizning sklad qoldig\'ini real vaqt rejimida nazorat qilib turishingizga, qoldiqlarni so\'m yoki dollar ko\'rinishida ko\'rishga imkon beradi.' },
+                        { q: 'Internet bo\'lmasa ishlatsa bo\'ladimi?', a: 'SavdoPro onlayn platforma hisoblanadi va ma\'lumotlar xavfsizligi va real-vaqt rejimida ishlash uchun internetga ulanish talab etiladi.' }
+                    ]" :key="i" class="p-8 rounded-3xl border border-(--border-main) bg-(--bg-surface)/50 hover:bg-(--bg-surface) transition-colors">
+                        <h3 class="text-xl font-bold text-(--text-main) mb-3">{{ faq.q }}</h3>
+                        <p class="text-(--text-muted) leading-relaxed">{{ faq.a }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Call to Action -->
         <section class="py-24 bg-(--bg-surface)/30">
             <div class="max-w-4xl mx-auto px-6">

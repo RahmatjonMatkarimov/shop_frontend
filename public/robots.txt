@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Disallow: /dashboard
+Disallow: /products
+Disallow: /categories
+Disallow: /sales
+Disallow: /debts
+Disallow: /low-stock
+Disallow: /top-selling
+Disallow: /admin/
+
+Sitemap: https://savdopro.uz/sitemap.xml
