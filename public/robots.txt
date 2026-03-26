@@ -11,4 +11,4 @@ Disallow: /low-stock
 Disallow: /top-selling
 Disallow: /admin/
 
-Sitemap: https://savdopro.uz/sitemap.xml
+Sitemap: https://shop.rahmatjonmatkarimov.uz/sitemap.xml
